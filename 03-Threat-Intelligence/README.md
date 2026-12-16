@@ -2,27 +2,75 @@
 
 ## 1. Objective
 
-To extract and investigate indicators from the phishing simulation conducted in Module 1 and the email analyzed in Module 2.
+Investigate indicators extracted from the controlled GoPhish simulation and the email analysed in Module 2.
 
-This module also includes a separate public phishing URL investigation using VirusTotal, MXToolbox, and AbuseIPDB.
+This module also includes an independent investigation of a publicly reported phishing URL using multiple threat-intelligence platforms.
 
-The objective is to understand URL reputation, domain infrastructure, IP reputation, and the correlation of findings across threat-intelligence platforms.
+The objective is to:
+
+- Extract URLs, domains and IP addresses.
+- Investigate URL reputation.
+- Examine domain and DNS information.
+- Analyse IP reputation.
+- Correlate findings from multiple threat-intelligence sources.
+- Classify indicators based on available evidence.
 
 ## 2. Tools and Resources
 
-- GoPhish
-- Kali Linux
-- Gmail Original Message
-- PhishTank
-- VirusTotal
-- MXToolbox
-- AbuseIPDB
+| Tool | Purpose |
+|---|---|
+| GoPhish | Identify locally generated tracking URLs |
+| Gmail Original Message | Extract email indicators |
+| PhishTank | Identify publicly reported phishing samples |
+| VirusTotal | URL and IP reputation investigation |
+| MXToolbox | DNS and email-security configuration analysis |
+| AbuseIPDB | IP address reputation investigation |
+| Kali Linux | Investigation environment |
+
+## 3. Investigation Methodology
+
+The investigation is divided into two parts:
+
+**Part A — Local GoPhish Investigation**
+
+Extract and classify indicators from the controlled phishing simulation.
+
+**Part B — Public Phishing URL Investigation**
+
+Select a reported phishing URL and investigate its reputation, domain infrastructure and associated IP address using multiple intelligence platforms.
+
+The public phishing website is not opened directly during this investigation.
+
+---
 
 # Part A — Local GoPhish Investigation
 
-## 3. Indicators Extracted from the Simulation Email
+## 4. Indicator Extraction
 
-The original GoPhish email and its headers contained the following indicators:
+### Objective
+
+Identify useful indicators from the original phishing simulation email and its headers.
+
+### Step 1 — Open the Original Email
+
+1. Open the test email generated during Module 1.
+2. Select Gmail's three-dot menu.
+3. Select **Show original**.
+4. Examine the email headers and embedded URLs.
+
+### Step 2 — Identify Indicators
+
+Look for:
+
+- URLs in the email body.
+- Sender domain.
+- IP addresses in Received headers.
+- Tracking parameters.
+- Sending application identifiers.
+
+### Step 3 — Record Extracted Indicators
+
+The original investigation documented the following:
 
 | Indicator | Observed Value | Description |
 |---|---|---|
@@ -30,40 +78,58 @@ The original GoPhish email and its headers contained the following indicators:
 | IP Address | `127.0.0.1` | Loopback address |
 | Tracking Parameter | `rid` | GoPhish recipient tracking identifier |
 | Sender Domain | `gmail.com` | Email sender/signing domain |
-| Google Outbound Mail Server IP | `209.85.220.65` | Google server that handled outbound email delivery |
+| Google Outbound Mail Server IP | `209.85.220.65` | Email delivery infrastructure (example/anonymized value) |
 | Sending Application | `gophish` | Identified through X-Mailer header |
 
-Note: The tracking identifier is represented using a placeholder.
+The tracking identifier is represented using a placeholder.
 
-## 4. Local URL Analysis
+## 5. Local URL Analysis
 
 ### Extracted URL
 
 `http://127.0.0.1/?rid=SAMPLE123`
 
-### Analysis
+### Step 1 — Examine the URL Structure
 
-- Protocol: HTTP
-- Host: `127.0.0.1`
-- Port: 80 (default HTTP port)
-- Path: `/`
-- Query parameter: `rid`
+| Attribute | Value |
+|---|---|
+| Protocol | HTTP |
+| Host | `127.0.0.1` |
+| Port | 80 |
+| Path | `/` |
+| Query Parameter | `rid` |
 
-The address `127.0.0.1` is a reserved loopback address that refers to the local machine.
+### Step 2 — Understand the Destination
+
+The address `127.0.0.1` is the loopback address.
+
+It refers to the local machine making the request and is not a publicly routable attacker address.
 
 The `rid` parameter is used by GoPhish to associate tracked requests with campaign recipients.
 
-### Finding
+### Step 3 — Classify the URL
 
-The URL was configured for a local phishing simulation environment. It was not a publicly accessible phishing website.
+**Finding: Local Simulation URL**
+
+The URL was configured for the local GoPhish simulation environment.
 
 A public URL reputation lookup was not meaningful for this localhost address.
 
+The address should not be classified as an external malicious IP.
+
+---
+
 # Part B — Public Phishing URL Investigation
 
-## 5. Investigation Sample and Source
+## 6. Investigation Sample and Source
 
-A separate public phishing URL was selected from PhishTank for threat-intelligence analysis.
+### Objective
+
+Select a publicly reported phishing URL for an independent threat-intelligence investigation.
+
+The original project used a sample from PhishTank.
+
+### Previously Investigated Sample
 
 | Attribute | Details |
 |---|---|
@@ -72,17 +138,63 @@ A separate public phishing URL was selected from PhishTank for threat-intelligen
 | Reported URL | `https://tuilianmeng.com/` |
 | Domain | `tuilianmeng.com` |
 
-Source: https://phishtank.org/phish_detail.php?phish_id=9566126
+Reference:
 
-The public sample was investigated using VirusTotal, MXToolbox, and AbuseIPDB. The website itself was not visited directly.
+https://phishtank.org/phish_detail.php?phish_id=9566126
 
-## 6. VirusTotal — URL Reputation Analysis
+### Reproduction Steps
 
-### Investigated URL
+1. Open the PhishTank website.
+2. Search for the recorded entry ID or use the original detail-page link.
+3. Examine the available submission information.
+4. Record the reported URL, entry ID and current verification/online status where displayed.
+5. Preserve the source reference.
 
-`https://tuilianmeng.com/`
+**Important:** PhishTank's records can change. The original investigation findings below are historical observations, not guaranteed current results.
 
-### Observed Results
+The website itself was not visited directly during the original investigation.
+
+---
+
+## 7. VirusTotal — URL Reputation Analysis
+
+### Objective
+
+Examine the reputation of the reported phishing URL using VirusTotal.
+
+### Step 1 — Open VirusTotal
+
+Website:
+
+https://www.virustotal.com/
+
+### Step 2 — Search the URL
+
+1. Open VirusTotal.
+2. Navigate to the search interface.
+3. Enter the full reported URL:
+
+   `https://tuilianmeng.com/`
+
+4. Submit the search.
+5. Open the corresponding URL report if available.
+
+The URL should be entered with its protocol (`https://`).
+
+### Step 3 — Examine the Detection Results
+
+Inspect the following fields:
+
+- Detection ratio.
+- Security vendor classifications.
+- Associated domain.
+- Associated IP addresses.
+- Last analysis date.
+- HTTP response information, if available.
+
+### Step 4 — Record the Original Findings
+
+Your original investigation recorded:
 
 | Attribute | Result |
 |---|---|
@@ -105,31 +217,60 @@ The following vendors flagged the URL:
 | Netcraft | Malicious |
 | Webroot | Malicious |
 
-The other displayed vendors in the screenshot showed clean results.
+The other displayed vendors in the original screenshot showed clean results.
 
-### Analysis
+### Step 5 — Interpret the Results
 
 Five out of 93 security vendors flagged the URL as phishing or malicious.
 
-This provides a suspicious reputation signal, although the detection ratio alone does not establish that every security vendor agrees on the classification.
+This provides a suspicious reputation signal, but the detection ratio alone does not establish universal agreement among security vendors.
 
 The HTTP 200 response indicates that the server returned a successful HTTP response. It does not establish that the website is safe.
 
 ### Finding
 
-Multiple security vendors independently flagged the URL. The associated domain and IP address were extracted for further investigation.
+Multiple security vendors flagged the investigated URL. The associated domain and IP address were extracted for further investigation.
 
-VirusTotal Report:
+Original VirusTotal report:
 
 https://www.virustotal.com/gui/url/6c8a57a56498f826db72749cf4284dfd401216acdf06e9712daf8a1d737f7ec1/detection
 
-## 7. MXToolbox — Domain and DNS Investigation
+**Evidence to capture:**
 
-### Investigated Domain
+- URL search result.
+- Detection ratio.
+- Security vendor classifications.
+- Associated IP information.
 
-` tuilianmeng.com `
+---
 
-### Observed DNS Results
+## 8. MXToolbox — Domain and DNS Investigation
+
+### Objective
+
+Examine the domain's DNS configuration and email-security records.
+
+### Step 1 — Open MXToolbox
+
+Website:
+
+https://mxtoolbox.com/
+
+Open the SuperTool interface.
+
+### Step 2 — Perform an A Record Lookup
+
+1. Enter the investigated domain:
+
+   `tuilianmeng.com`
+
+2. Select the DNS lookup or A record lookup option.
+3. Execute the lookup.
+4. Record the resolved IP address and TTL.
+
+### Step 3 — Examine the Results
+
+Your original investigation recorded:
 
 | Attribute | Result |
 |---|---|
@@ -139,35 +280,77 @@ https://www.virustotal.com/gui/url/6c8a57a56498f826db72749cf4284dfd401216acdf06e
 | TTL | 10 minutes |
 | DNS Record | Published |
 
-### DMARC Check
+### Step 4 — Perform a DMARC Lookup
 
-MXToolbox displayed the following warning:
+1. Enter the domain.
+2. Select the DMARC lookup option.
+3. Execute the lookup.
+4. Examine whether a DMARC record is published.
 
-The domain does not currently have protection from email spoofing.
+### Original DMARC Finding
 
-The lookup indicated that a DMARC record was not found.
+MXToolbox displayed a warning indicating that a DMARC record was not found.
 
-DMARC allows domain owners to publish policies for handling emails that fail authentication and alignment checks.
+DMARC enables domain owners to publish policies governing how receivers should handle messages that fail DMARC authentication.
 
-### Analysis
+### Step 5 — Interpret the Results
 
 The domain's A record resolved to `95.85.244.113`, matching the IP associated with the URL in the VirusTotal report.
 
-The missing DMARC record is a domain email-security configuration observation. It does not independently prove that the domain is malicious.
+The missing DMARC record is an email-security configuration observation.
+
+It does not independently prove that the domain is malicious.
 
 ### Finding
 
-DNS resolution was successful, and the domain was associated with the same IP identified by VirusTotal.
+DNS resolution was successful, and the domain was associated with the same IP identified during the VirusTotal investigation.
 
 MXToolbox also displayed a DMARC-related warning.
 
-## 8. AbuseIPDB — IP Reputation Investigation
+**Evidence to capture:**
 
-### Investigated IP Address
+- A record lookup.
+- Resolved IP address.
+- TTL.
+- DMARC lookup result.
+
+---
+
+## 9. AbuseIPDB — IP Reputation Investigation
+
+### Objective
+
+Determine whether the IP address identified during the previous investigations has been associated with reported abusive activity.
+
+### Step 1 — Open AbuseIPDB
+
+Website:
+
+https://www.abuseipdb.com/
+
+### Step 2 — Search the Associated IP
+
+Enter:
 
 `95.85.244.113`
 
-### Observed Results
+Open the corresponding IP check result.
+
+### Step 3 — Examine the Results
+
+Inspect:
+
+- Abuse confidence score.
+- Number of abuse reports.
+- ISP.
+- Usage type.
+- ASN.
+- Country and city.
+- Last reported activity, where available.
+
+### Step 4 — Record the Original Findings
+
+Your original investigation recorded:
 
 | Attribute | Result |
 |---|---|
@@ -181,23 +364,36 @@ MXToolbox also displayed a DMARC-related warning.
 | City | Veseli nad Moravou |
 | Domain Name | Unknown |
 
-### Analysis
+### Step 5 — Interpret the Results
 
-AbuseIPDB reported that no abuse reports were available for this IP address.
+AbuseIPDB reported no abuse reports for the IP address at the time of the original lookup.
 
-The abuse confidence score was 0%, and no abuse reports were listed for this IP address at the time of the lookup.
+The abuse confidence score was 0%.
 
 A zero score does not guarantee that an IP address is safe. It only describes the information available in the AbuseIPDB database at the time of the lookup.
 
 ### Finding
 
-No abuse reports were listed for this IP address in the AbuseIPDB database at the time of investigation.
+No abuse reports were listed for this IP address at the time of investigation.
 
 The IP was associated with data center/web hosting/transit infrastructure according to the displayed lookup result.
 
-## 9. Cross-Platform Indicator Correlation
+**Evidence to capture:**
 
-The results from all three platforms were compared to identify relationships between the URL, domain, and IP address.
+- IP search result.
+- Abuse confidence score.
+- Number of reports.
+- Network and hosting information.
+
+---
+
+# 10. Cross-Platform Indicator Correlation
+
+## Objective
+
+Correlate findings from VirusTotal, MXToolbox and AbuseIPDB to develop a more complete assessment of the investigated URL and its associated infrastructure.
+
+### Step 1 — Compare the URL, Domain and IP
 
 | Indicator | VirusTotal | MXToolbox | AbuseIPDB |
 |---|---|---|---|
@@ -206,33 +402,56 @@ The results from all three platforms were compared to identify relationships bet
 | IP Address | `95.85.244.113` | `95.85.244.113` | `95.85.244.113` |
 | Reputation | Multiple vendor detections | DNS and DMARC findings | 0% abuse confidence |
 
-### Correlation Findings
+### Step 2 — Identify Relationships
+
+The original investigation established the following relationships:
 
 1. VirusTotal associated the investigated URL with `95.85.244.113`.
 2. MXToolbox independently resolved the domain to the same IP address through its A record lookup.
 3. MXToolbox displayed a warning indicating that no DMARC record was found.
 4. AbuseIPDB returned a 0% abuse confidence score and no abuse reports for the IP.
 
+### Step 3 — Assess the Evidence
+
+The results should be interpreted together.
+
+**URL reputation:**
+
+The URL received phishing or malicious classifications from five out of 93 VirusTotal vendors and was recorded as a public phishing sample in PhishTank.
+
+**Domain infrastructure:**
+
+MXToolbox resolved the domain to the IP address associated with the VirusTotal report.
+
+**Email-security configuration:**
+
+The missing DMARC record is an additional configuration observation, not proof of maliciousness.
+
+**IP reputation:**
+
+AbuseIPDB did not report abusive activity for the associated IP at the time of the original lookup.
+
 ### Overall Assessment
 
-The investigated URL received phishing or malicious detections from 5 out of 93 security vendors on VirusTotal.
+The investigated URL had suspicious reputation signals based on the available PhishTank and VirusTotal findings.
 
-VirusTotal associated the URL with `95.85.244.113`, and MXToolbox independently resolved `tuilianmeng.com` to the same IP address.
+The domain and associated IP were correlated through the VirusTotal and MXToolbox results.
 
-However, AbuseIPDB showed a 0% abuse confidence score and no reported abuse records for the IP at the time of investigation.
+However, AbuseIPDB did not independently identify the IP as abusive.
 
-These findings indicate that:
+**Final classification:**
 
-- The URL has suspicious reputation signals and is listed as a phishing sample on PhishTank.
-- The domain resolves to the IP address identified during the investigation.
-- The associated IP was not independently identified as abusive by AbuseIPDB.
-- The missing DMARC record is an email-security configuration observation, not proof of malicious activity.
+- URL/domain: Suspicious based on available threat-intelligence evidence.
+- Associated IP: Unconfirmed as malicious.
+- Local GoPhish URL: Controlled simulation artifact.
 
-**Final assessment:** The URL is suspicious based on the available threat-intelligence results. The associated hosting IP should remain classified as unconfirmed rather than confirmed malicious.
+This investigation demonstrates why analysts should correlate multiple intelligence sources rather than relying on one reputation score.
 
-## 10. Investigation Summary
+---
 
-| Investigation | Result |
+# 11. Investigation Summary
+
+| Investigation | Original Result |
 |---|---|
 | Local GoPhish URL analysis | Completed |
 | PhishTank sample identification | Completed |
@@ -243,18 +462,54 @@ These findings indicate that:
 | AbuseIPDB IP investigation | 0%, no reports |
 | Cross-platform correlation | Completed |
 
-## 11. Limitations
+---
+
+# 12. Evidence and Screenshots
+
+The following screenshots should be maintained as evidence:
+
+| Screenshot | Evidence |
+|---|---|
+| `phishtank-sample.png` | Public phishing sample identification |
+| `virustotal-url-report.png` | URL detection results |
+| `mxtoolbox-dns-lookup.png` | Domain A record lookup |
+| `mxtoolbox-dmarc-lookup.png` | DMARC lookup |
+| `abuseipdb-ip-report.png` | IP reputation results |
+| `ioc-correlation.png` | Cross-platform findings summary |
+
+Suggested directory structure:
+
+```text
+03-Threat-Intelligence/
+├── README.md
+└── screenshots/
+    ├── phishtank-sample.png
+    ├── virustotal-url-report.png
+    ├── mxtoolbox-dns-lookup.png
+    ├── mxtoolbox-dmarc-lookup.png
+    ├── abuseipdb-ip-report.png
+    └── ioc-correlation.png
+```
+
+Redact API keys, account details, personal information and any private investigation identifiers before uploading screenshots.
+
+---
+
+# 13. Limitations
 
 - The local GoPhish URL was not publicly accessible.
-- The public phishing URL was investigated through external intelligence platforms rather than by directly visiting the website.
-- VirusTotal detection results represent the reporting engines at the time of analysis.
+- The public phishing URL was investigated through external threat-intelligence platforms rather than by directly visiting the website.
+- VirusTotal detection results represent the reporting engines at the time of the original lookup.
 - MXToolbox DNS and DMARC findings represent the lookup results at the time of testing.
 - AbuseIPDB had no abuse reports for the associated IP at the time of lookup.
-- A lack of IP abuse reports does not establish that the IP is safe.
+- A lack of IP abuse reports does not establish that an IP address is safe.
 - No malicious activity was independently confirmed on the hosting server.
 - Threat-intelligence results can change over time.
+- The original findings should not be represented as current results without conducting fresh lookups.
 
-## 12. Conclusion
+---
+
+# 14. Conclusion
 
 This module investigated indicators from both the controlled GoPhish simulation and a separate public phishing URL sample.
 
@@ -262,7 +517,7 @@ The local investigation identified the localhost URL, tracking parameter, sender
 
 The public investigation used PhishTank as the sample source and VirusTotal, MXToolbox, and AbuseIPDB to examine URL reputation, DNS configuration, and IP reputation.
 
-Multiple VirusTotal vendors flagged the public URL, MXToolbox resolved its domain to the associated IP and displayed a DMARC warning, while AbuseIPDB reported no abuse records for that IP.
+Multiple VirusTotal vendors flagged the public URL, MXToolbox resolved its domain to the associated IP and displayed a DMARC warning, while AbuseIPDB reported no abuse records for that IP at the time of investigation.
 
 The investigation demonstrated the importance of combining multiple threat-intelligence sources and interpreting their findings together rather than relying on a single reputation score.
 
