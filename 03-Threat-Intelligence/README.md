@@ -464,38 +464,7 @@ This investigation demonstrates why analysts should correlate multiple intellige
 
 ---
 
-# 12. Evidence and Screenshots
-
-The following screenshots should be maintained as evidence:
-
-| Screenshot | Evidence |
-|---|---|
-| `phishtank-sample.png` | Public phishing sample identification |
-| `virustotal-url-report.png` | URL detection results |
-| `mxtoolbox-dns-lookup.png` | Domain A record lookup |
-| `mxtoolbox-dmarc-lookup.png` | DMARC lookup |
-| `abuseipdb-ip-report.png` | IP reputation results |
-| `ioc-correlation.png` | Cross-platform findings summary |
-
-Suggested directory structure:
-
-```text
-03-Threat-Intelligence/
-├── README.md
-└── screenshots/
-    ├── phishtank-sample.png
-    ├── virustotal-url-report.png
-    ├── mxtoolbox-dns-lookup.png
-    ├── mxtoolbox-dmarc-lookup.png
-    ├── abuseipdb-ip-report.png
-    └── ioc-correlation.png
-```
-
-Redact API keys, account details, personal information and any private investigation identifiers before uploading screenshots.
-
----
-
-# 13. Limitations
+# 12. Limitations
 
 - The local GoPhish URL was not publicly accessible.
 - The public phishing URL was investigated through external threat-intelligence platforms rather than by directly visiting the website.
@@ -509,7 +478,7 @@ Redact API keys, account details, personal information and any private investiga
 
 ---
 
-# 14. Conclusion
+# 13. Conclusion
 
 This module investigated indicators from both the controlled GoPhish simulation and a separate public phishing URL sample.
 
@@ -521,8 +490,4 @@ Multiple VirusTotal vendors flagged the public URL, MXToolbox resolved its domai
 
 The investigation demonstrated the importance of combining multiple threat-intelligence sources and interpreting their findings together rather than relying on a single reputation score.
 
-## Disclaimer
 
-This project was conducted for educational and authorized cybersecurity investigation purposes.
-
-The original GoPhish simulation was performed in a controlled local environment. The public URL was investigated using third-party threat-intelligence services without directly visiting the website or submitting credentials.
