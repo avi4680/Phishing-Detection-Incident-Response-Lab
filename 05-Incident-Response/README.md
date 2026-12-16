@@ -342,7 +342,7 @@ The findings from the project can be summarized in a structured incident investi
 | Lessons Learned | Security observations and improvement opportunities |
 | Limitations | What could and could not be established |
 
-## 12. Evidence and Screenshots
+## 12. Evidence 
 
 The following evidence should be retained where available:
 
@@ -357,21 +357,6 @@ The following evidence should be retained where available:
 | AbuseIPDB report | Support IP reputation assessment |
 | IOC register | Document indicator classification |
 | Final report | Consolidate investigation findings |
-
-Suggested folder structure:
-
-```text
-05-Incident-Response/
-├── README.md
-└── screenshots/
-    ├── incident-summary.png
-    ├── campaign-evidence.png
-    ├── email-analysis.png
-    ├── threat-intelligence-summary.png
-    └── ioc-assessment.png
-```
-
-Only include screenshots from the original investigation. Redact personal information and sensitive identifiers before publishing.
 
 ## 13. Limitations
 
@@ -398,10 +383,4 @@ The exercise provided practical experience in phishing investigation, evidence a
 
 Although the simulation recorded link interaction and dummy form submission, no real credentials were exposed and no account compromise was established.
 
-## Disclaimer
 
-This project was conducted as an authorized educational cybersecurity simulation and investigation.
-
-The GoPhish exercise used a controlled test recipient and dummy form values. The public phishing sample was investigated using third-party threat-intelligence services without directly accessing the website or submitting credentials.
-
-No unauthorized access, real credential collection or confirmed account compromise was involved.
