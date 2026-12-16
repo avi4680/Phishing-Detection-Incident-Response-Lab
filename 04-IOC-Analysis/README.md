@@ -362,26 +362,9 @@ Every IOC should contain:
 
 ---
 
-## 9. Evidence and Screenshots
+## 9. Evidence 
 
 Evidence should demonstrate how indicators were extracted and classified.
-
-Suggested screenshot organization:
-
-```text
-04-IOC-Analysis/
-├── README.md
-└── screenshots/
-    ├── extracted-email-indicators.png
-    ├── local-gophish-url.png
-    ├── public-url-reputation.png
-    ├── domain-ip-correlation.png
-    └── ioc-register.png
-```
-
-The screenshots should support the original investigation rather than present fabricated or reconstructed lookup results.
-
-Redact personal email addresses, tracking identifiers, and other sensitive values before uploading.
 
 ---
 
@@ -412,8 +395,4 @@ The module demonstrates the importance of evidence-based IOC classification and 
 
 Maintaining accurate IOC records helps analysts communicate findings, reduce false positives, and support appropriate security investigation and incident response decisions.
 
-## Disclaimer
 
-This IOC register was created as part of an authorized educational cybersecurity investigation.
-
-It documents controlled GoPhish simulation artifacts and findings from a separate public phishing URL investigation. It does not claim that the associated hosting IP or email-service infrastructure was confirmed malicious.
