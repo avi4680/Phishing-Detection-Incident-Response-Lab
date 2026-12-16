@@ -265,7 +265,7 @@ The exact reason for this particular spam classification cannot be established f
 | Suspicious Link | Localhost tracking URL |
 | Spam Classification | Classified as spam by Gmail |
 
-## 11. Evidence and Screenshots
+## 11. Evidence 
 
 Evidence for this module should include:
 
@@ -278,11 +278,6 @@ Evidence for this module should include:
 | Suspicious URL | Demonstrate link extraction and analysis |
 | Spam classification | Document Gmail's observed classification |
 
-Store evidence in a dedicated location, for example:
-
-`02-Email-Analysis/screenshots/`
-
-Redact personal email addresses, message identifiers, and sensitive header information before making screenshots public.
 
 ## 12. Limitations
 
@@ -305,10 +300,4 @@ The investigation highlights an important security principle:
 
 **An authenticated email is not necessarily a trustworthy email.**
 
-This module establishes the foundation for further threat intelligence investigation, IOC identification, and incident response analysis.
 
-## Disclaimer
-
-This investigation was performed as part of an authorized educational phishing simulation in a controlled environment. No real Microsoft accounts were targeted.
-
-Email addresses, IP addresses, and tracking identifiers in this public documentation are anonymized or illustrative where necessary and do not necessarily represent the original captured values.
